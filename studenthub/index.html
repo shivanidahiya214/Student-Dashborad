@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Student Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>Student<span class="brand-highlight">Hub</span></span>
+        </div>
+
+        <div class="menu-label">MENU</div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#attendance"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+            <a href="#timetable"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+            <a href="#planner"><i class="fa-solid fa-list-check"></i> Study Planner</a>
+            <a href="#assignments"><i class="fa-solid fa-file-lines"></i> Assignments</a>
+            <a href="#notes"><i class="fa-solid fa-note-sticky"></i> My Notes</a>
+            <a href="#exams"><i class="fa-solid fa-pen-to-square"></i> Exams</a>
+            <a href="#goals"><i class="fa-solid fa-bullseye"></i> Goals</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <strong>Keep learning!</strong>
+            <p>Small steps every day lead to big results.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1>Welcome back, Shivani! 👋</h1>
+                <p class="header-subtitle">Let's make today productive.</p>
+            </div>
+
+            <div class="header-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="todayDate"></span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">S</div>
+                    <div>
+                        <strong>Shivani</strong>
+                        <small>Student</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Here's what's happening with your studies.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Classes</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+                    </div>
+                    <h2 id="totalClasses">0</h2>
+                    <small>Recorded classes</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Attendance</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-calendar-check"></i></div>
+                    </div>
+                    <h2 id="attendancePercentage">0%</h2>
+                    <small>Overall attendance</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Tasks</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-list-check"></i></div>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Tasks to complete</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Assignments</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-file-lines"></i></div>
+                    </div>
+                    <h2 id="totalAssignments">0</h2>
+                    <small>Total assignments</small>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Attendance Analytics</h3>
+                            <p>Your present and absent records</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's Focus</h3>
+                            <p>Your productivity summary</p>
+                        </div>
+                    </div>
+
+                    <div class="focus-stat">
+                        <div class="focus-icon blue"><i class="fa-solid fa-list-check"></i></div>
+                        <div><strong id="focusCompleted">0</strong><span>Tasks completed</span></div>
+                    </div>
+
+                    <div class="focus-stat">
+                        <div class="focus-icon orange"><i class="fa-solid fa-clock"></i></div>
+                        <div><strong id="focusPending">0</strong><span>Tasks remaining</span></div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="focusProgressBar" class="progress-fill"></div>
+                    </div>
+                    <small id="focusProgressText">0% completed</small>
+                </div>
+
+            </div>
+
+            <div class="panel upcoming-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Upcoming Activities</h3>
+                        <p>Your next study deadlines</p>
+                    </div>
+                </div>
+                <div id="upcomingActivities" class="empty-state">
+                    No upcoming activities yet.
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Attendance Management</h2>
+                    <p>Keep track of your daily attendance.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="attendance-buttons">
+                    <button class="btn btn-success" id="presentBtn">
+                        <i class="fa-solid fa-check"></i> Mark Present
+                    </button>
+                    <button class="btn btn-danger" id="absentBtn">
+                        <i class="fa-solid fa-xmark"></i> Mark Absent
+                    </button>
+                </div>
+
+                <p id="attendanceMessage" class="message"></p>
+
+                <div class="attendance-summary">
+                    <div><span>Present</span><strong id="presentClasses">0</strong></div>
+                    <div><span>Absent</span><strong id="absentClasses">0</strong></div>
+                    <div><span>Total</span><strong id="attendanceTotal">0</strong></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>Attendance History</h3></div>
+                <div id="attendanceHistory" class="record-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- TIMETABLE -->
+        <section id="timetable" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Weekly Timetable</h2>
+                    <p>Organize your classes throughout the week.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 class="form-heading">Add New Class</h3>
+
+                <form id="timetableForm" class="data-form">
+
+                    <div class="form-group">
+                        <label for="subjectName">Subject</label>
+                        <input id="subjectName" type="text" placeholder="e.g. Mathematics" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherName">Teacher</label>
+                        <input id="teacherName" type="text" placeholder="Teacher name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classDay">Day</label>
+                        <select id="classDay" required>
+                            <option value="">Select day</option>
+                            <option>Monday</option><option>Tuesday</option>
+                            <option>Wednesday</option><option>Thursday</option>
+                            <option>Friday</option><option>Saturday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Start time</label>
+                        <input id="startTime" type="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">End time</label>
+                        <input id="endTime" type="time" required>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Class
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>My Weekly Classes</h3></div>
+                <div id="timetableList" class="record-list empty-state">No classes added yet.</div>
+            </div>
+
+        </section>
+
+
+        <!-- STUDY PLANNER -->
+        <section id="planner" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Study Planner</h2>
+                    <p>Plan your daily study activities.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 class="form-heading">Create Study Task</h3>
+
+                <form id="taskForm" class="data-form">
+
+                    <div class="form-group">
+                        <label for="taskName">Task name</label>
+                        <input id="taskName" type="text" placeholder="What do you need to study?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDate">Due date</label>
+                        <input id="taskDate" type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>My Study Tasks</h3></div>
+                <div id="taskList" class="record-list empty-state">No study tasks yet.</div>
+            </div>
+
+        </section>
+
+
+        <!-- ASSIGNMENTS -->
+        <section id="assignments" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Assignments</h2>
+                    <p>Manage your academic submissions.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 class="form-heading">Add Assignment</h3>
+
+                <form id="assignmentForm" class="data-form">
+
+                    <div class="form-group">
+                        <label for="assignmentName">Assignment title</label>
+                        <input id="assignmentName" type="text" placeholder="Assignment name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentSubject">Subject</label>
+                        <input id="assignmentSubject" type="text" placeholder="Subject name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentDate">Due date</label>
+                        <input id="assignmentDate" type="date" required>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Assignment
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>My Assignments</h3></div>
+                <div id="assignmentList" class="record-list empty-state">No assignments yet.</div>
+            </div>
+
+        </section>
+
+
+        <!-- NOTES -->
+        <section id="notes" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>My Notes</h2>
+                    <p>Save important study notes in one place.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="noteForm" class="notes-form">
+
+                    <div class="form-group">
+                        <label for="noteTitle">Note title</label>
+                        <input id="noteTitle" type="text" placeholder="Enter note title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="noteContent">Note content</label>
+                        <textarea id="noteContent" rows="5" placeholder="Write your notes here..." required></textarea>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Note
+                    </button>
+
+                </form>
+            </div>
+
+            <div id="notesList" class="notes-grid empty-state">No notes saved yet.</div>
+
+        </section>
+
+
+        <!-- EXAMS -->
+        <section id="exams" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Exam Schedule</h2>
+                    <p>Keep your upcoming examinations organized.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="examForm" class="data-form">
+
+                    <div class="form-group">
+                        <label for="examSubject">Subject</label>
+                        <input id="examSubject" type="text" placeholder="Exam subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examDate">Exam date</label>
+                        <input id="examDate" type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examTime">Exam time</label>
+                        <input id="examTime" type="time" required>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Exam
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>Upcoming Exams</h3></div>
+                <div id="examList" class="record-list empty-state">No exams added yet.</div>
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+        <section id="goals" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Study Goals</h2>
+                    <p>Set targets and track your progress.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="goalForm" class="data-form">
+
+                    <div class="form-group">
+                        <label for="goalName">Goal name</label>
+                        <input id="goalName" type="text" placeholder="e.g. Complete HTML course" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalTarget">Target number</label>
+                        <input id="goalTarget" type="number" min="1" placeholder="e.g. 10" required>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Goal
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3>My Goals</h3></div>
+                <div id="goalList" class="record-list empty-state">No goals added yet.</div>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 StudentHub. Made for better learning.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
